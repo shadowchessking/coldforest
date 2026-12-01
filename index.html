@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冷原守夜人：伪人夜巡</title>
+
+<!-- ============================================================
+     ① 只改这一块：文字都在这里，改完保存刷新即可
+     ============================================================ -->
+<script>
+const SITE = {
+  title:     '冷原守夜人',
+  subtitle:  '伪 人 夜 巡',
+  intro:     '在茫茫的雪夜中，扮演营地之中的看守，直面虚实难辨的来客。不同的结局，不同的走向，一切只在你的一念之间！放行、隔离、拒绝，又或者主动杀死 NPC？隔绝于世的荒芜中，一切人性都将经受考验。',
+  statsText: '11 个结局，38 个伪人，不同的 NPC 背后，又有怎样的故事？是活在冷原，亦或死在冷原？',
+  statsHtml: '<span class="n">11 个结局</span>，<span class="n">38 个伪人</span>，不同的 NPC 背后，又有怎样的故事？是活在冷原，亦或死在冷原？',
+  btnText:   '这里跳转',
+  ctaText:   '在 TapTap 试玩',
+  jumpUrl:   'https://tap.cn/EnZHgAeu',
+  footer:    '旧日残辉工作室'
+};
+</script>
+<!-- ============================================================ -->
+
+<style>
+@font-face{
+  font-family:'TitleSerif';
+  src:url('fonts/title-900.woff2') format('woff2');
+  font-weight:900; font-display:swap;
+}
+:root{
+  --bg:#04060a; --ink:#c6d1de; --dim:#8296a9; --bright:#eef4fb;
+  --line:#1d2a37; --gold:#c8a84a; --blue:#2f5f86;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{
+  color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* 标题通用样式（发光） */
+.t-title{
+  margin:0;
+  font-family:'TitleSerif',"Noto Serif SC","Songti SC",serif;
+  font-weight:900; letter-spacing:.1em; line-height:1.15;
+  color:#f3f9ff;
+  text-shadow:
+    0 0 5px rgba(228,244,255,.95),
+    0 0 16px rgba(168,206,246,.8),
+    0 0 38px rgba(118,168,228,.5),
+    0 3px 14px rgba(0,0,0,.9);
+}
+.t-title::before,.t-title::after{content:'—';opacity:.42;margin:0 .12em;font-size:.62em;vertical-align:.22em}
+.t-sub{
+  margin-top:10px;color:#a6bacd;
+  letter-spacing:.55em;text-indent:.55em;
+}
+
+/* ================== 手机：海报一列 ================== */
+.page{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}
+
+.art{position:relative;height:64vh;min-height:420px;overflow:hidden;line-height:0}
+.art img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block}
+.art::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,6,10,.45) 0%,rgba(4,6,10,0) 20%,rgba(4,6,10,.35) 58%,rgba(4,6,10,.92) 92%,var(--bg) 100%);
+}
+.overlay{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;padding:0 10px}
+.overlay .t-title{font-size:clamp(34px,10.5vw,54px)}
+.overlay .t-sub{font-size:clamp(11px,3.2vw,14px)}
+
+.intro{padding:26px 22px 0;margin:0;font-size:15px;line-height:1.95;color:#bcc9d8}
+
+.bottom{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:14px;
+  padding:26px 22px 10px;align-items:start;
+}
+.stats{margin:0;font-size:14px;line-height:2;color:#b6c4d3}
+.stats .n{color:#e2c469;font-weight:600;letter-spacing:.03em;text-shadow:0 0 10px rgba(200,168,74,.25)}
+.card{text-align:center}
+.card-qr{display:flex;flex-direction:column;align-items:center}
+.card-side{display:none}
+.card-hint{display:none}
+
+.card .qr{
+  width:150px;max-width:150px;display:block;margin:0 auto;
+  padding:8px;background:#0a1016;border-radius:6px;
+  border:1px solid var(--line);
+  box-shadow:0 6px 20px rgba(0,0,0,.5), inset 0 0 0 1px rgba(140,190,225,.06);
+}
+.card .btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:16px auto 0;padding:12px 0;width:150px;box-sizing:border-box;
+  border:1px solid rgba(130,190,230,.42);border-radius:8px;
+  background:linear-gradient(180deg,rgba(28,58,82,.92) 0%,rgba(12,26,38,.95) 100%);
+  color:#e2f2ff;font-size:14px;letter-spacing:.16em;text-indent:.16em;
+  box-shadow:
+    0 0 0 1px rgba(6,12,18,.7),
+    0 8px 22px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(185,225,255,.16);
+  transition:border-color .18s, box-shadow .18s, background .18s;
+}
+.card .btn::after{
+  content:'›';font-size:17px;line-height:1;opacity:.75;text-indent:0;
+}
+.card .btn:hover{
+  border-color:rgba(175,228,255,.8);
+  background:linear-gradient(180deg,rgba(36,72,100,.95) 0%,rgba(15,32,46,.96) 100%);
+  box-shadow:0 0 0 1px rgba(6,12,18,.7), 0 8px 26px rgba(90,170,225,.35), inset 0 1px 0 rgba(200,235,255,.22);
+}
+.card .qr{
+  padding:8px;background:#0a1016;
+  border:1px solid var(--line);
+  box-shadow:0 6px 20px rgba(0,0,0,.5), inset 0 0 0 1px rgba(140,190,225,.06);
+}
+.foot{margin-top:auto;padding:22px 22px 30px;text-align:center}
+.foot .say{font-size:26px;color:#e9f1fa;letter-spacing:.28em;text-indent:.28em;text-shadow:0 0 10px rgba(190,220,250,.35)}
+.foot .who{margin-top:12px;font-size:14px;color:#5b6b7d;letter-spacing:.1em}
+
+.desk-copy{display:none}   /* 桌面专用文案块，手机隐藏 */
+
+/* ================== 桌面：左右两栏 ================== */
+@media(min-width:900px){
+  .page{max-width:1440px;display:grid;grid-template-rows:auto 1fr auto}
+
+  .hero{
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    min-height:82vh;gap:0;
+  }
+  .art{order:2;height:82vh;overflow:hidden}
+  .art img{height:100%;width:100%;object-fit:cover;object-position:center 8%}
+  .art::after{
+    background:linear-gradient(90deg,var(--bg) 0%,rgba(4,6,10,.85) 10%,rgba(4,6,10,0) 34%),
+               linear-gradient(180deg,rgba(4,6,10,.35) 0%,rgba(4,6,10,0) 30%,rgba(4,6,10,0) 72%,var(--bg) 100%);
+  }
+  .overlay{display:none}
+
+  .desk-copy{
+    display:block;order:1;padding:0 0 0 6vw;
+  }
+  .desk-copy .t-title{font-size:clamp(44px,4.2vw,74px)}
+  .desk-copy .t-sub{font-size:14px;margin-top:16px}
+  .desk-copy .intro{padding:0;margin-top:34px;max-width:520px;font-size:16px;text-align:left}
+
+  .body-wrap{padding:48px 6vw 64px;display:block;position:relative}
+  .body-wrap::before{content:'';position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(4,6,10,.95),rgba(4,6,10,0));pointer-events:none}
+  .bottom{grid-template-columns:1.4fr .6fr;padding:0;gap:64px;align-items:start}
+  .stats{font-size:15px}
+  .card{text-align:left}
+  .card .qr{margin:0;max-width:190px}
+  .card .btn{margin:12px 0 0;max-width:190px;text-align:center}
+
+
+  .desk-copy .bottom{
+    grid-template-columns:1fr;gap:16px;padding:30px 0 0;align-items:start;
+  }
+  .desk-copy .stats{font-size:14px;line-height:1.9;max-width:520px;color:#a9b8c7}
+  .desk-copy .card{text-align:left}
+  .desk-copy .card{display:flex;flex-direction:row;align-items:flex-start;gap:26px;width:auto}
+  .desk-copy .card-qr{flex:0 0 150px;display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .desk-copy .card-qr .qr{width:150px;max-width:150px;margin:0}
+  .desk-copy .card-qr .plate{width:150px;box-sizing:border-box;padding:11px 0;font-size:13px}
+  .desk-copy .card-side{display:flex;align-items:flex-start;padding-top:26px}
+  .desk-copy .card-hint{display:block;margin:0;max-width:340px;font-size:13px;line-height:1.85;color:#93a5b5;letter-spacing:.03em}
+  .desk-copy .card{width:auto}
+  .desk-copy .card .plate{
+    padding:11px 22px;font-size:13px;letter-spacing:.12em;
+  }
+  .desk-copy{max-width:600px}
+  .foot{padding:32px 6vw 48px;text-align:center}
+}
+
+/* 统一按钮样式 */
+.plate{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:12px 20px;
+  border:1px solid rgba(130,190,230,.42);border-radius:8px;
+  background:linear-gradient(180deg,rgba(28,58,82,.92) 0%,rgba(12,26,38,.95) 100%);
+  color:#e2f2ff;font-size:14px;letter-spacing:.16em;text-indent:.16em;
+  box-shadow:
+    0 0 0 1px rgba(6,12,18,.7),
+    0 8px 22px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(185,225,255,.16);
+  transition:border-color .18s, box-shadow .18s, background .18s;
+}
+.plate::after{content:'›';font-size:17px;line-height:1;opacity:.75;text-indent:0}
+.plate:hover{
+  border-color:rgba(175,228,255,.8);
+  background:linear-gradient(180deg,rgba(36,72,100,.95) 0%,rgba(15,32,46,.96) 100%);
+  box-shadow:0 0 0 1px rgba(6,12,18,.7), 0 8px 26px rgba(90,170,225,.35), inset 0 1px 0 rgba(200,235,255,.22);
+}
+</style>
+</head>
+<body>
+
+<div class="page" id="page">
+
+  <!-- 手机：立绘 + 压在底部的标题 -->
+  <div class="art">
+    <img src="img/hamm.jpg" alt="守夜人">
+    <div class="overlay">
+      <h1 class="t-title" id="m-title"></h1>
+      <div class="t-sub" id="m-sub"></div>
+      <a class="plate" id="m-cta" href="#" style="margin-top:20px;">在 TapTap 试玩</a>
+    </div>
+  </div>
+
+  <!-- 桌面：左侧文案 -->
+  <div class="desk-copy">
+    <h1 class="t-title" id="d-title"></h1>
+    <div class="t-sub" id="d-sub"></div>
+    <p class="intro" id="d-intro"></p>
+  </div>
+
+  <!-- 手机正文段 -->
+  <p class="intro" id="m-intro" style="display:block"></p>
+
+  <div class="body-wrap">
+    <div class="bottom">
+      <p class="stats" id="t-stats"></p>
+      <div class="card">
+        <div class="card-qr">
+          <img class="qr" src="img/qr.png" alt="扫码进入 TapTap">
+          <a class="plate" id="t-btn" href="#"></a>
+        </div>
+        <div class="card-side">
+          <p class="card-hint">玩到这里，如果有什么想说的，去 TapTap 写两句吧。<br>哪里不好、哪里看不懂，都可以直接说。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="say">一切尽在</div>
+    <div class="who" id="t-footer"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+  document.title = SITE.title + '：' + SITE.subtitle.replace(/\s/g,'');
+
+  set('m-title', SITE.title);  set('d-title', SITE.title);
+  set('m-sub', SITE.subtitle); set('d-sub', SITE.subtitle);
+  set('m-intro', SITE.intro);  set('d-intro', SITE.intro);
+  var st = document.getElementById('t-stats');
+  if (st) {
+    if (SITE.statsHtml) st.innerHTML = SITE.statsHtml;
+    else st.textContent = SITE.statsText;
+  }
+  set('t-footer', SITE.footer);
+
+  var b = document.getElementById('t-btn');
+  b.textContent = SITE.btnText;
+  b.href = SITE.jumpUrl;
+
+  var cta = document.getElementById('m-cta');
+  if (cta) { cta.href = SITE.jumpUrl; cta.textContent = SITE.ctaText || '在 TapTap 试玩'; }
+
+  // 桌面下 .hero 是一个包裹层；这里把 .art 与 .desk-copy 包进去
+  var page = document.getElementById('page');
+  var art = document.querySelector('.art');
+  var desk = document.querySelector('.desk-copy');
+  if (window.matchMedia('(min-width:900px)').matches) {
+    var hero = document.createElement('div');
+    hero.className = 'hero';
+    page.insertBefore(hero, art);
+    hero.appendChild(art);
+    hero.appendChild(desk);
+    var bottomEl = document.querySelector('.bottom');
+    var wrapEl = document.querySelector('.body-wrap');
+    if (bottomEl && wrapEl) { desk.appendChild(bottomEl); wrapEl.style.display = 'none'; }
+  }
+
+  // 桌面隐藏手机正文段
+  if (window.matchMedia('(min-width:900px)').matches) {
+    document.getElementById('m-intro').style.display = 'none';
+  }
+})();
+</script>
+
+</body>
+</html>
