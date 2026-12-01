@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
     0 0 38px rgba(118,168,228,.5),
     0 3px 14px rgba(0,0,0,.9);
 }
-.t-title::before,.t-title::after{content:'—';opacity:.42;margin:0 .12em;font-size:.62em;vertical-align:.22em}
+.t-title .dash{opacity:.42;margin:0 .12em;font-size:.62em;vertical-align:.22em}
 .t-sub{
   margin-top:10px;color:#a6bacd;
   letter-spacing:.55em;text-indent:.55em;
@@ -203,7 +203,7 @@ a{color:inherit;text-decoration:none}
   <div class="art">
     <img src="img/hamm.jpg" alt="守夜人">
     <div class="overlay">
-      <h1 class="t-title" id="m-title"></h1>
+      <h1 class="t-title" id="m-title"><span class="dash">—</span><span class="t-txt"></span><span class="dash">—</span></h1>
       <div class="t-sub" id="m-sub"></div>
       <a class="plate" id="m-cta" href="#" style="margin-top:20px;">在 TapTap 试玩</a>
     </div>
@@ -211,7 +211,7 @@ a{color:inherit;text-decoration:none}
 
   <!-- 桌面：左侧文案 -->
   <div class="desk-copy">
-    <h1 class="t-title" id="d-title"></h1>
+    <h1 class="t-title" id="d-title"><span class="dash">—</span><span class="t-txt"></span><span class="dash">—</span></h1>
     <div class="t-sub" id="d-sub"></div>
     <p class="intro" id="d-intro"></p>
   </div>
@@ -246,7 +246,7 @@ a{color:inherit;text-decoration:none}
   var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
   document.title = SITE.title + '：' + SITE.subtitle.replace(/\s/g,'');
 
-  set('m-title', SITE.title);  set('d-title', SITE.title);
+  document.querySelectorAll('.t-title .t-txt').forEach(function(e){ e.textContent = SITE.title; });
   set('m-sub', SITE.subtitle); set('d-sub', SITE.subtitle);
   set('m-intro', SITE.intro);  set('d-intro', SITE.intro);
   var st = document.getElementById('t-stats');
@@ -259,6 +259,21 @@ a{color:inherit;text-decoration:none}
   var b = document.getElementById('t-btn');
   b.textContent = SITE.btnText;
   b.href = SITE.jumpUrl;
+
+  // 副标题相对标题本身居中
+  [['m-title','m-sub'], ['d-title','d-sub']].forEach(function(pair){
+    var h = document.getElementById(pair[0]), s = document.getElementById(pair[1]);
+    if (!h || !s) return;
+    var dashes = h.querySelectorAll('.dash');
+    if (!dashes.length) return;
+    var hr = h.getBoundingClientRect();
+    var l = dashes[0].getBoundingClientRect().left;
+    var r = dashes[dashes.length - 1].getBoundingClientRect().right;
+    s.style.width = Math.round(r - l) + 'px';
+    s.style.textAlign = 'center';
+    s.style.textIndent = '0';
+    s.style.marginLeft = Math.round(l - hr.left) + 'px';
+  });
 
   var cta = document.getElementById('m-cta');
   if (cta) { cta.href = SITE.jumpUrl; cta.textContent = SITE.ctaText || '在 TapTap 试玩'; }
